@@ -1,0 +1,26 @@
+name: "exemple-databases"
+
+services:
+  mssql:
+    build: ./mssql
+    container_name: MsSql2022
+    environment:
+      ACCEPT_EULA: Y
+      MSSQL_SA_PASSWORD: Test1234+
+      MSSQL_PID: Developer 
+    ports:
+      - 1433:1433
+  mysql:
+    build: ./mysql
+    container_name: MySql
+    environment:
+      MYSQL_ROOT_PASSWORD: Test1234+
+    ports:
+      - 3306:3306
+  postgres:
+    build: ./postgres
+    container_name: postgres
+    environment:
+      POSTGRES_PASSWORD: Test1234+
+    ports:
+      - 5432:5432
